@@ -1,0 +1,112 @@
+/* HÄR ÄR RESPONSIV DESIGN */
+
+/* Surfplatta: upp till 1024px */
+@media (max-width: 1024px) {
+
+    section {
+        padding: var(--space-3xl) var(--space-lg);
+    }
+
+    /* Hero staplas: text över vågformen */
+    #hero {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-2xl);
+    }
+
+    .hero-content {
+        max-width: 640px;
+    }
+
+    /* Tre kolumner blir två */
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-lg);
+    }
+
+    .contact-layout {
+        gap: var(--space-2xl);
+    }
+}
+
+/* Mobil */
+
+/* Skapar en media query för vad som ska hända upp till 768px */
+@media (max-width: 768px) {
+
+    /* Visa hamburgarknappen */
+    #menu-toggle {
+        display: flex;
+        z-index: 1000;  /* för att ligga över sidebar! */
+    }
+
+    /* Dölj navigeringslänkarna */
+    .nav-container nav {
+        display: none;
+
+    }
+
+    /* SIDEBAR När hamburgar knappen togglas */
+    .nav-container nav.active{
+        display:flex;
+        position: fixed;
+        top: var(--header-height);
+        right: 0;
+        height: calc(100dvh - var(--header-height));  /* Denna är riktigt häftig */
+        flex-direction: column;
+        width: min(250px, 80vw);
+        background-color: var(--color-card);
+        gap:3rem;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+        border-left: var(--border-width) solid var(--color-border);
+    }
+
+    .nav-container nav.active a {
+        font-size: var(--text-xl);
+    }
+
+    /* Temaknappen hamnar före hamburgaren */
+    #theme-toggle {
+        order: -1;
+    }
+
+    section {
+        min-height: auto;
+        padding: var(--space-3xl) var(--space-md);
+    }
+
+    h2 {
+        font-size: var(--text-2xl);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    /* Kompetenskategorierna under varandra */
+    .skills-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .skill-category {
+        padding: var(--space-lg);
+    }
+
+    /* Kontaktinfo ovanför formuläret */
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #contact-form button {
+        align-self: stretch;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
